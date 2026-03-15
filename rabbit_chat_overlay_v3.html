@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+
+<style>
+
+body{
+margin:0;
+background:transparent;
+font-family:sans-serif;
+overflow:hidden;
+}
+
+/* 채팅 영역 */
+#chat{
+position:absolute;
+bottom:0;
+left:0;
+width:100%;
+display:flex;
+flex-direction:column;
+}
+
+/* 채팅 줄 */
+.message{
+margin-top:10px;
+animation:slideUp .35s ease;
+}
+
+/* 말풍선 */
+.bubble{
+display:inline-block;
+position:relative;
+padding:12px 18px;
+border-radius:22px;
+font-size:20px;
+color:white;
+max-width:320px;
+
+background:linear-gradient(135deg,#4b3c7f,#7a5cff);
+
+box-shadow:0 6px 14px rgba(0,0,0,.25);
+
+animation:bounce .5s ease;
+}
+
+/* 토끼 귀 */
+.bubble:before{
+content:"";
+position:absolute;
+width:8px;
+height:18px;
+background:#111;
+border-radius:10px;
+top:-12px;
+left:12px;
+transform:rotate(-15deg);
+}
+
+.bubble:after{
+content:"";
+position:absolute;
+width:8px;
+height:18px;
+background:#111;
+border-radius:10px;
+top:-12px;
+left:22px;
+transform:rotate(10deg);
+}
+
+/* 이모티콘 확대 */
+.bubble img{
+height:40px;
+vertical-align:middle;
+}
+
+/* 애니메이션 */
+@keyframes slideUp{
+0%{transform:translateY(20px);opacity:0}
+100%{transform:translateY(0);opacity:1}
+}
+
+@keyframes bounce{
+0%{transform:scale(.9)}
+50%{transform:scale(1.05)}
+100%{transform:scale(1)}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="chat"></div>
+
+<iframe
+src="https://chzzk-api.ddutto.com/chat/2f3cbeaae90b52e0dd1a57f31a5e59a1/3a59e63dc42229933316ffbe1bddf01040a656f78fa1b9e57564311c065c7f98?setting=afreeca:latenhenge,donation,no-colon,remove-anim2:15"
+style="width:0;height:0;border:0"
+id="source">
+</iframe>
+
+<script>
+
+const chat=document.getElementById("chat")
+
+const observer=new MutationObserver(function(mutations){
+
+mutations.forEach(function(m){
+
+m.addedNodes.forEach(function(node){
+
+if(node.innerText){
+
+let msg=document.createElement("div")
+msg.className="message"
+
+let bubble=document.createElement("div")
+bubble.className="bubble"
+bubble.innerHTML=node.innerHTML
+
+msg.appendChild(bubble)
+
+chat.appendChild(msg)
+
+setTimeout(()=>{
+msg.remove()
+},15000)
+
+}
+
+})
+
+})
+
+})
+
+const iframe=document.getElementById("source")
+
+iframe.onload=()=>{
+
+let target=iframe.contentDocument.body
+
+observer.observe(target,{childList:true,subtree:true})
+
+}
+
+</script>
+
+</body>
+</html>
